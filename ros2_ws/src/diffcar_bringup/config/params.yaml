@@ -1,0 +1,79 @@
+# 全车参数。改这里，不要改代码。
+# 注意：不同节点按自己的 node 名取对应的那一段，不用全改成一样。
+
+esp32_bridge:
+  ros__parameters:
+    car_ip: 192.168.4.1
+    ctrl_port: 5005
+    tlm_port: 5006
+    ctl_rate_hz: 50.0
+    max_v_mmps: 500.0
+    max_w_mradps: 2500.0
+    wheel_diam_mm: 65.0
+    track_mm: 150.0
+    enc_cpr: 1320.0
+    left_sign: 1.0
+    right_sign: 1.0
+    frame_odom: odom
+    frame_base: base_link
+    ultrasonic_frame: ultrasonic_link
+
+camera_node:
+  ros__parameters:
+    car_ip: 192.168.4.1
+    frame_id: camera_link
+    timeout: 3.0
+    fx: 280.0
+    fy: 280.0
+    log_fps: true
+
+lane_node:
+  ros__parameters:
+    image_topic: camera/image_raw
+    proc_w: 320
+    proc_h: 240
+    roi_top: 0.55
+    white_l_min: 185
+    white_s_max: 85
+    yellow_h_lo: 15
+    yellow_h_hi: 40
+    bev_src: [0.30, 0.66, 0.70, 0.66, 0.98, 1.00, 0.02, 1.00]
+    bev_range_x_m: 1.6
+    bev_range_z_m: 2.0
+    win_h: 20
+    margin: 36
+    min_points: 20
+    near_z_m: 0.35
+    publish_debug: true
+
+sign_node:
+  ros__parameters:
+    image_topic: camera/image_raw
+    backend: hsv_template
+    min_area: 900
+    score_threshold: 0.55
+    process_every_n: 2
+    publish_debug: true
+
+obstacle_node:
+  ros__parameters:
+    stop_distance_m: 0.28
+    warn_distance_m: 0.50
+    confirm_frames: 3
+    brake_lead_s: 0.35
+
+line_follow_node:
+  ros__parameters:
+    kp_offset: 1.6
+    kh_heading: 0.9
+    ki_offset: 0.0
+    base_speed: 0.28
+    min_speed: 0.10
+    max_angular: 1.2
+    rate_hz: 30.0
+
+mission_node:
+  ros__parameters:
+    sign_hold_s: 6.0
+    default_limit_kmh: 40
+    rate_hz: 30.0
