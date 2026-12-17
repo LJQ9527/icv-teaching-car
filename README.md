@@ -2,6 +2,8 @@
 
 ESP32-S3 差速底盘 + WiFi 图传 + ROS2 Humble 上位机算力的教学平台。小车只做执行与传图，感知与决策全部在上位机，方便课堂讲解、分组调参和逐层验收。配套《保姆级搭建教程》随课程以在线文档发放。
 
+> **第一次来，先看 [BEGINNER.md](BEGINNER.md)。** 里面有 12 步路线图、可直接复制的命令，和一张「报错症状对应表」。装完环境先跑 `python3 tools/preflight.py`，它会告诉你还差什么。
+
 ## 1. 系统结构
 
 ```
@@ -27,14 +29,20 @@ ros2_ws/src/
   diffcar_bridge/               MJPEG 转 Image、UDP 转 cmd_vel / odom / Range
   diffcar_perception/           车道线检测、限速牌识别、超声波避障
   diffcar_bringup/              巡线 PID、任务状态机、launch 与参数
-tools/                          脱离 ROS 的链路自检与模板采集脚本
-sandbox/                        沙盘布局图与限速牌打印件
+tools/
+  preflight.py                  环境自检：系统、ROS、依赖、链路，一次说完
+  check_link.py                 不进 ROS 的链路自检（会同时发控制帧）
+  collect_sign_templates.py     限速牌模板采集
+sandbox/                        沙盘布局图
 ```
 
 ## 3. 快速跑通
 
 ```bash
-# 1) 先不装 ROS，确认链路与图像（同时以 50Hz 发控制帧）
+# 0) 环境自检，先看还缺什么
+python3 tools/preflight.py
+
+# 1) 先不装 ROS，确认链路与图像（同时以 50Hz 发控制帧，--v 0 表示不动）
 python3 tools/check_link.py --car 192.168.4.1 --v 0
 
 # 2) 编译 ROS2 工作空间
